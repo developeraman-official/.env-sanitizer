@@ -128,7 +128,7 @@ describe('Property Tests: Format Preservation', () => {
       const gen1 = new Generator(123);
       const gen2 = new Generator(123);
       
-      const result = detector.detect(createEntry('KEY', 'sk_live_abcdefghijklmnopqrstuvwxyz'));
+      const result = detector.detect(createEntry('KEY', 'sk_live_mockedvalue1234567890abcde'));
       const mock1 = gen1.generate(result);
       const mock2 = gen2.generate(result);
       

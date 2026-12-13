@@ -9,17 +9,19 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-    "compile": "tsc -p tsconfig.json",
-    "build": "node esbuild.config.mjs",
-    "watch": "node esbuild.config.mjs --watch",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
-    "lint": "eslint src --no-error-on-unmatched-pattern",
-    "pretest": "",
-    "package": "vsce package --no-dependencies",
-    "publish": "vsce publish",
-    "ci-check": "node dist/cli/ci-check.js"
+  "compile": "tsc -p tsconfig.json",
+  "build": "node esbuild.config.mjs",
+  "watch": "node esbuild.config.mjs --watch",
+  "test": "vitest run",
+  "test:watch": "vitest",
+  "test:coverage": "vitest run --coverage",
+  "lint": "eslint src --no-error-on-unmatched-pattern",
+  "pretest": "",
+  "package": "vsce package --no-dependencies",
+  "publish": "vsce publish",
+  "publish:vsix": "vsce publish --packagePath",
+  "publish:dry-run": "vsce package --no-dependencies --out dist/test.vsix && echo 'Dry run complete. VSIX at dist/test.vsix'",
+  "ci-check": "node dist/cli/ci-check.js"
   },
   "keywords": [
     "vscode",

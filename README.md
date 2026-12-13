@@ -10,16 +10,17 @@ When using AI coding assistants, your `.env` files are read and sent to LLM prov
 
 This extension acts as a **mandatory interception layer** for `.env` file reads:
 
-| Original Value | Sanitized Output |
-|----------------|------------------|
-| `sk_live_abcdefghijklmnopqrstuvwxyz` | `sk_live_xyz789pqrstu1234567890abcd` |
-| `user@company.com` | `xkdjf@company.com` |
-| `postgresql://user:pass@host:5432/db` | `postgresql://mock:mock@host:5432/db` |
-| `eyJhbGci...signature` | `eyJhbGci...mocksig` |
-| `https://api.github.com` | `https://api.github.com` *(unchanged)* |
-| `NODE_ENV=production` | `NODE_ENV=production` *(unchanged)* |
+| Original Value                        | Sanitized Output                       |
+| ------------------------------------- | -------------------------------------- |
+| `sk_live_abcdefghijklmnopqrstuvwxyz`  | `sk_live_mockedvalue1234567890abcde`   |
+| `user@company.com`                    | `xkdjf@company.com`                    |
+| `postgresql://user:pass@host:5432/db` | `postgresql://mock:mock@host:5432/db`  |
+| `eyJhbGci...signature`                | `eyJhbGci...mocksig`                   |
+| `https://api.github.com`              | `https://api.github.com` _(unchanged)_ |
+| `NODE_ENV=production`                 | `NODE_ENV=production` _(unchanged)_    |
 
 **Key properties:**
+
 - ✅ **Zero real secrets** reach any LLM provider
 - ✅ **Format preservation**: Mocked values pass validation in consuming code
 - ✅ **Public URLs unchanged**: Allowlisted domains never sanitized
@@ -31,9 +32,11 @@ This extension acts as a **mandatory interception layer** for `.env` file reads:
 ## Installation
 
 ### VS Code Marketplace (Coming Soon)
+
 Search for "Environment Sanitizer" in the Extensions panel.
 
 ### Manual Install (VSIX)
+
 ```bash
 # Build the extension
 npm run build
@@ -48,18 +51,21 @@ code --install-extension .env-sanitizer-0.1.0.vsix
 ## Usage
 
 ### Automatic
+
 The extension activates automatically when you open a workspace containing `.env` files. All supported providers will receive sanitized content transparently.
 
 ### Commands
-| Command | Shortcut | Description |
-|---------|----------|-------------|
+
+| Command                  | Shortcut       | Description                                     |
+| ------------------------ | -------------- | ----------------------------------------------- |
 | `Preview Sanitized .env` | `Ctrl+Shift+E` | Show side-by-side diff of original vs sanitized |
-| `Audit Secrets` | | Scan workspace for exposed secrets |
-| `Toggle Sanitizer` | | Enable/disable for current workspace |
-| `Refresh Sanitizer` | | Force re-sanitization after external edits |
-| `CI Check` | | Exit code 1 if secrets would be exposed |
+| `Audit Secrets`          |                | Scan workspace for exposed secrets              |
+| `Toggle Sanitizer`       |                | Enable/disable for current workspace            |
+| `Refresh Sanitizer`      |                | Force re-sanitization after external edits      |
+| `CI Check`               |                | Exit code 1 if secrets would be exposed         |
 
 ### Tree View
+
 Open the "Sanitized .env Preview" panel in the Explorer to browse sanitized values.
 
 ## Configuration
@@ -86,21 +92,22 @@ Add to your workspace `.vscode/settings.json`:
 
 ## Supported Secret Types
 
-| Type | Examples | Mock Strategy |
-|------|----------|---------------|
-| Email | `user@domain.com` | Shuffle local part, keep domain |
-| JWT | `header.payload.sig` | Mock each base64url segment |
-| API Key | `sk_live_...`, `ghp_...` | Keep prefix, mock suffix |
-| Password | `Secret123!` | Same length, preserve char classes |
-| DB URL | `postgres://u:p@h:5432/db` | Mock credentials, keep host/port/db |
-| AWS Key | `AKIA...` | Keep prefix, generate valid suffix |
-| Private Key | `-----BEGIN...` | Mock PEM with same headers |
-| Webhook Secret | `whsec_...` | Keep prefix, mock suffix |
-| Generic High Entropy | `Xy7#kL9@...` | Shuffle, preserve special char positions |
+| Type                 | Examples                   | Mock Strategy                            |
+| -------------------- | -------------------------- | ---------------------------------------- |
+| Email                | `user@domain.com`          | Shuffle local part, keep domain          |
+| JWT                  | `header.payload.sig`       | Mock each base64url segment              |
+| API Key              | `sk_live_...`, `ghp_...`   | Keep prefix, mock suffix                 |
+| Password             | `Secret123!`               | Same length, preserve char classes       |
+| DB URL               | `postgres://u:p@h:5432/db` | Mock credentials, keep host/port/db      |
+| AWS Key              | `AKIA...`                  | Keep prefix, generate valid suffix       |
+| Private Key          | `-----BEGIN...`            | Mock PEM with same headers               |
+| Webhook Secret       | `whsec_...`                | Keep prefix, mock suffix                 |
+| Generic High Entropy | `Xy7#kL9@...`              | Shuffle, preserve special char positions |
 
 ## CI/CD Integration
 
 ### Pre-commit Hook (Husky)
+
 ```json
 {
   "husky": {
@@ -112,6 +119,7 @@ Add to your workspace `.vscode/settings.json`:
 ```
 
 ### GitHub Actions
+
 ```yaml
 - name: Check .env sanitization
   run: npx env-sanitizer ci-check --strict

@@ -21,10 +21,10 @@ describe('Sanitizer', () => {
     });
 
     it('sanitizes API keys preserving prefix', () => {
-      const input = 'STRIPE_KEY=sk_live_abcdefghijklmnopqrstuvwxyz\nPORT=3000';
+      const input = 'STRIPE_KEY=sk_live_mockedvalue1234567890abcde\nPORT=3000';
       const result = sanitizeEnv(input, config);
       expect(result.content).toMatch(/STRIPE_KEY=sk_/);
-      expect(result.content).not.toContain('abcdefghijklmnopqrstuvwxyz');
+      expect(result.content).not.toContain('mockedvalue1234567890abcde');
       expect(result.content).toContain('PORT=3000');
     });
 

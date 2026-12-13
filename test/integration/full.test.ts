@@ -27,7 +27,7 @@ describe('Integration: Full Sanitization', () => {
       // Secrets sanitized
       expect(result.content).not.toContain('test@example.com');
       expect(result.content).not.toContain('MockPass123');
-      expect(result.content).not.toContain('sk_test_mock12345678901234567890');
+      expect(result.content).not.toContain('sk_test_mockvalue12345678901234');
       expect(result.content).not.toContain('[REDACTED]');
 
       // Prefixes preserved (may be mocked with same prefix)

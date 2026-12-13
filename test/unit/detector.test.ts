@@ -33,7 +33,7 @@ describe('Detector', () => {
 
   describe('API Key detection', () => {
     it('detects Stripe keys', () => {
-      const result = detector.detect(createEntry('STRIPE_KEY', 'sk_live_abcdefghijklmnopqrstuvwxyz'));
+      const result = detector.detect(createEntry('STRIPE_KEY', 'sk_live_mockedvalue1234567890abcde'));
       expect(result.type).toBe('api-key');
       expect(result.metadata?.prefix).toBe('sk_live_');
     });

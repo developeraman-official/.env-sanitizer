@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build extension
+        run: npm run package
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            *.vsix
+            ${{ env.SOURCE_TARBALL }}
+          generate_release_notes: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create source tarball
+        id: source_tarball
+        run: |
+          VERSION=${GITHUB_REF_NAME#v}
+          tar -czf env-sanitizer-source-v${VERSION}.tar.gz \
+            --exclude='.git' \
+            --exclude='node_modules' \
+            --exclude='.vsix' \
+            --exclude='*.vsix' \
+            --exclude='dist' \
+            --exclude='out' \
+            --exclude='.github' \
+            .
+          echo "SOURCE_TARBALL=env-sanitizer-source-v${VERSION}.tar.gz" >> $GITHUB_ENV
