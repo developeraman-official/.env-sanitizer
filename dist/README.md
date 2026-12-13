@@ -228,4 +228,4 @@ MIT — see [LICENSE](LICENSE) file.
 ## Support
 
 - Issues: [GitHub Issues](https://github.com/developeraman-official/vecto-coder/issues)
-- Security: security@vecto-coder.dev
+- Security: amanmaurya17293@gmail.com
