@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <!-- Gradient for the shield -->
+    <linearGradient id="shieldGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#1d4ed8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient for the filter mesh -->
+    <linearGradient id="meshGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gradient for the env var symbols -->
+    <linearGradient id="envGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#34d399;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#10b981;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Drop shadow filter -->
+    <filter id="dropShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.3"/>
+    </filter>
+    
+    <!-- Inner glow for shield -->
+    <filter id="innerGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  
+  <!-- Background circle with subtle pattern -->
+  <circle cx="64" cy="64" r="60" fill="#0f172a" filter="url(#dropShadow)"/>
+  <circle cx="64" cy="64" r="58" fill="url(#shieldGradient)" filter="url(#innerGlow)"/>
+  
+  <!-- Shield shape -->
+  <path d="M64 18 
+           C64 18, 64 12, 64 12 
+           C95 12, 95 45, 95 45 
+           C95 72, 64 108, 64 108 
+           C64 108, 33 72, 33 45 
+           C33 45, 33 12, 33 12 
+           C33 12, 64 18, 64 18 Z" 
+        fill="url(#shieldGradient)" 
+        stroke="#3b82f6" 
+        stroke-width="1.5"
+        filter="url(#dropShadow)"/>
+  
+  <!-- Filter mesh pattern on shield -->
+  <g fill="none" stroke="url(#meshGradient)" stroke-width="1.2" opacity="0.6">
+    <!-- Horizontal lines -->
+    <line x1="42" y1="38" x2="86" y2="38" stroke-linecap="round"/>
+    <line x1="40" y1="50" x2="88" y2="50" stroke-linecap="round"/>
+    <line x1="42" y1="62" x2="86" y2="62" stroke-linecap="round"/>
+    <line x1="44" y1="74" x2="84" y2="74" stroke-linecap="round"/>
+    <!-- Vertical lines -->
+    <line x1="54" y1="32" x2="54" y2="78" stroke-linecap="round"/>
+    <line x1="64" y1="30" x2="64" y2="80" stroke-linecap="round"/>
+    <line x1="74" y1="32" x2="74" y2="78" stroke-linecap="round"/>
+  </g>
+  
+  <!-- Environment variable symbols passing through filter -->
+  <g font-family="system-ui, -apple-system, sans-serif" font-weight="600" fill="url(#envGradient)" filter="url(#dropShadow)">
+    <!-- VAR_NAME=value before filter (left side) -->
+    <text x="32" y="50" font-size="11" text-anchor="middle" fill="#f87171" opacity="0.8">API_KEY</text>
+    <text x="32" y="64" font-size="11" text-anchor="middle" fill="#f87171" opacity="0.8">SECRET</text>
+    <text x="32" y="78" font-size="11" text-anchor="middle" fill="#f87171" opacity="0.8">TOKEN</text>
+    
+    <!-- Arrows showing flow through filter -->
+    <path d="M48 46 L52 50 L48 54" fill="#94a3b8" opacity="0.7"/>
+    <path d="M48 60 L52 64 L48 68" fill="#94a3b8" opacity="0.7"/>
+    <path d="M48 74 L52 78 L48 82" fill="#94a3b8" opacity="0.7"/>
+    
+    <!-- Sanitized output after filter (right side) -->
+    <text x="96" y="50" font-size="11" text-anchor="middle" fill="#34d399">MOCKED</text>
+    <text x="96" y="64" font-size="11" text-anchor="middle" fill="#34d399">VALUE</text>
+    <text x="96" y="78" font-size="11" text-anchor="middle" fill="#34d399">HERE</text>
+  </g>
+  
+  <!-- Central lock icon representing security -->
+  <g transform="translate(64, 54)" fill="none" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Lock body -->
+    <rect x="-10" y="2" width="20" height="16" rx="3" ry="3"/>
+    <!-- Lock shackle -->
+    <path d="M-6 2 C-6 -6, 6 -6, 6 2"/>
+    <!-- Keyhole -->
+    <circle cx="0" cy="10" r="2.5"/>
+    <rect x="-1.5" y="10" width="3" height="5"/>
+  </g>
+  
+  <!-- Small "env" text at bottom of shield -->
+  <text x="64" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#60a5fa" text-anchor="middle" letter-spacing="2">.env</text>
+  
+  <!-- Subtle accent dots -->
+  <circle cx="28" cy="28" r="2" fill="#3b82f6" opacity="0.5"/>
+  <circle cx="100" cy="28" r="2" fill="#3b82f6" opacity="0.5"/>
+  <circle cx="28" cy="98" r="2" fill="#10b981" opacity="0.5"/>
+  <circle cx="100" cy="98" r="2" fill="#10b981" opacity="0.5"/>
+</svg>

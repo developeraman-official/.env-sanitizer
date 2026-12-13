@@ -1,0 +1,193 @@
+{
+  "name": "env-sanitizer",
+  "version": "0.1.0",
+  "description": "Format-preserving .env sanitizer for LLM provider context — prevents credential exposure to AI coding agents",
+  "main": "dist/extension.js",
+  "types": "dist/core/index.d.ts",
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+  "compile": "tsc -p tsconfig.json",
+  "build": "node esbuild.config.mjs",
+  "watch": "node esbuild.config.mjs --watch",
+  "test": "vitest run",
+  "test:watch": "vitest",
+  "test:coverage": "vitest run --coverage",
+  "lint": "eslint src --no-error-on-unmatched-pattern",
+  "pretest": "",
+  "package": "vsce package --no-dependencies",
+  "publish": "vsce publish",
+  "publish:vsix": "vsce publish --packagePath",
+  "publish:dry-run": "vsce package --no-dependencies --out dist/test.vsix && echo 'Dry run complete. VSIX at dist/test.vsix'",
+  "ci-check": "node dist/cli/ci-check.js"
+  },
+  "keywords": [
+    "vscode",
+    "extension",
+    "env",
+    "sanitizer",
+    "secrets",
+    "security",
+    "llm",
+    "ai",
+    "claude",
+    "copilot",
+    "codex"
+  ],
+  "author": "Vecto Coder <dev@vecto-coder.dev>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/developeraman-official/vecto-coder.git",
+    "directory": ".env-sanitizer"
+  },
+  "bugs": {
+    "url": "https://github.com/developeraman-official/vecto-coder/issues"
+  },
+  "homepage": "https://github.com/developeraman-official/vecto-coder/tree/main/.env-sanitizer",
+  "publisher": "vecto-coder",
+  "categories": ["Security", "Other"],
+  "activationEvents": [
+    "onFileSystem:/.env*",
+    "onCommand:envSanitizer.preview",
+    "onCommand:envSanitizer.audit",
+    "onCommand:envSanitizer.toggle",
+    "onCommand:envSanitizer.refresh",
+    "onCommand:envSanitizer.ciCheck"
+  ],
+  "contributes": {
+    "configuration": {
+      "title": "Environment Sanitizer",
+      "properties": {
+        "envSanitizer.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable .env sanitization for all supported providers"
+        },
+        "envSanitizer.providers": {
+          "type": "array",
+          "default": ["claude", "codex", "copilot", "vecto", "opencode"],
+          "items": {
+            "type": "string",
+            "enum": ["claude", "codex", "copilot", "vecto", "opencode"]
+          },
+          "description": "Providers to intercept"
+        },
+        "envSanitizer.customPatterns": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "regex": { "type": "string" },
+              "mockPrefix": { "type": "string" }
+            },
+            "required": ["name", "regex", "mockPrefix"]
+          },
+          "description": "Custom secret patterns with mock prefix"
+        },
+        "envSanitizer.allowlistKeys": {
+          "type": "array",
+          "default": [],
+          "items": { "type": "string" },
+          "description": "Keys that are never sanitized (exact match)"
+        },
+        "envSanitizer.allowlistDomains": {
+          "type": "array",
+          "default": [
+            "github.com", "gitlab.com", "bitbucket.org", "npmjs.org", "docker.io",
+            "cloudflare.com", "vercel.app", "netlify.app", "aws.amazon.com",
+            "cloud.google.com", "azure.microsoft.com", "firebaseio.com"
+          ],
+          "items": { "type": "string" },
+          "description": "Domains that are never sanitized in URL values"
+        },
+        "envSanitizer.logLevel": {
+          "type": "string",
+          "enum": ["debug", "info", "warn", "error"],
+          "default": "info",
+          "description": "Log verbosity"
+        },
+        "envSanitizer.autoRefresh": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-refresh on .env file changes"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "envSanitizer.preview",
+        "title": "Preview Sanitized .env",
+        "category": "Environment Sanitizer",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "envSanitizer.audit",
+        "title": "Audit Secrets",
+        "category": "Environment Sanitizer",
+        "icon": "$(search)"
+      },
+      {
+        "command": "envSanitizer.toggle",
+        "title": "Toggle Sanitizer",
+        "category": "Environment Sanitizer",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "envSanitizer.refresh",
+        "title": "Refresh Sanitizer",
+        "category": "Environment Sanitizer",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "envSanitizer.ciCheck",
+        "title": "CI Check .env Files",
+        "category": "Environment Sanitizer",
+        "icon": "$(check)"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "envSanitizer.preview",
+          "name": "Sanitized .env Preview",
+          "when": "envSanitizer.enabled"
+        }
+      ]
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "envSanitizer.preview",
+          "group": "envSanitizer",
+          "when": "resourceExtname =~ /\\.env/"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "envSanitizer.preview",
+          "group": "envSanitizer",
+          "when": "resourceExtname =~ /\\.env/"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vscode/vsce": "^2.15.0",
+    "esbuild": "^0.19.0",
+    "eslint": "^8.55.0",
+    "fast-check": "^3.15.0",
+    "typescript": "^5.3.0",
+    "vitest": "^1.0.0",
+    "@vitest/coverage-v8": "^1.0.0"
+  },
+  "dependencies": {}
+}

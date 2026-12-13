@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a"/>
+      <stop offset="100%" stop-color="#1e40af"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="32" height="32" rx="6" fill="url(#bgGrad)"/>
+  
+  <!-- Shield -->
+  <path d="M16 4 
+           C23 4, 23 10.5, 23 10.5 
+           C23 19.5, 16 28, 16 28 
+           C16 28, 9 19.5, 9 10.5 
+           C9 10.5, 9 4, 9 4 
+           C9 4, 16 4, 16 4 Z" 
+        fill="url(#shieldGrad)"/>
+  
+  <!-- Filter grid -->
+  <g fill="none" stroke="white" stroke-width="0.5" opacity="0.4">
+    <line x1="11" y1="9" x2="21" y2="9"/>
+    <line x1="10.5" y1="12.5" x2="21.5" y2="12.5"/>
+    <line x1="11" y1="16" x2="21" y2="16"/>
+    <line x1="12" y1="19" x2="20" y2="19"/>
+    <line x1="14" y1="8" x2="14" y2="20"/>
+    <line x1="16" y1="7.5" x2="16" y2="20.5"/>
+    <line x1="18" y1="8" x2="18" y2="20"/>
+  </g>
+  
+  <!-- Lock icon in center -->
+  <g transform="translate(16, 13)" fill="none" stroke="url(#accentGrad)" stroke-width="0.7" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-4.5" y="0" width="9" height="7" rx="1"/>
+    <path d="M-2.5 0 C-2.5 -4, 2.5 -4, 2.5 0"/>
+    <circle cx="0" cy="3.5" r="1"/>
+    <line x1="0" y1="4.5" x2="0" y2="6.5"/>
+  </g>
+</svg>

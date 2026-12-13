@@ -1,5 +1,9 @@
 # .env Sanitizer
 
+<p align="center">
+  <img src="icon.svg" alt=".env Sanitizer Logo" width="128" height="128">
+</p>
+
 > **Prevent accidental credential exposure to LLM providers** — A VS Code extension that intercepts `.env` file reads by AI coding agents (Claude Code, Codex, Copilot, Vecto Coder, OpenCode) and replaces secrets with format-preserving mocks while keeping public URLs and non-sensitive values intact.
 
 ## Problem

@@ -48,6 +48,7 @@
   },
   "homepage": "https://github.com/developeraman-official/vecto-coder/tree/main/.env-sanitizer",
   "publisher": "vecto-coder",
+  "icon": "icon.svg",
   "categories": ["Security", "Other"],
   "activationEvents": [
     "onFileSystem:/.env*",
