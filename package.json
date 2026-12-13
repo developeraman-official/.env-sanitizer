@@ -9,19 +9,19 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-  "compile": "tsc -p tsconfig.json",
-  "build": "node esbuild.config.mjs",
-  "watch": "node esbuild.config.mjs --watch",
-  "test": "vitest run",
-  "test:watch": "vitest",
-  "test:coverage": "vitest run --coverage",
-  "lint": "eslint src --no-error-on-unmatched-pattern",
-  "pretest": "",
-  "package": "vsce package --no-dependencies",
-  "publish": "vsce publish",
-  "publish:vsix": "vsce publish --packagePath",
-  "publish:dry-run": "vsce package --no-dependencies --out dist/test.vsix && echo 'Dry run complete. VSIX at dist/test.vsix'",
-  "ci-check": "node dist/cli/ci-check.js"
+    "compile": "tsc -p tsconfig.json",
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src --no-error-on-unmatched-pattern",
+    "pretest": "",
+    "package": "vsce package --no-dependencies",
+    "publish": "vsce publish",
+    "publish:vsix": "vsce publish --packagePath",
+    "publish:dry-run": "vsce package --no-dependencies --out dist/test.vsix && echo 'Dry run complete. VSIX at dist/test.vsix'",
+    "ci-check": "node dist/cli/ci-check.js"
   },
   "keywords": [
     "vscode",
@@ -48,8 +48,11 @@
   },
   "homepage": "https://github.com/developeraman-official/vecto-coder/tree/main/.env-sanitizer",
   "publisher": "vecto-coder",
-  "icon": "icon.svg",
-  "categories": ["Security", "Other"],
+  "icon": "icon-128.png",
+  "categories": [
+    "Security",
+    "Other"
+  ],
   "activationEvents": [
     "onFileSystem:/.env*",
     "onCommand:envSanitizer.preview",
@@ -69,10 +72,22 @@
         },
         "envSanitizer.providers": {
           "type": "array",
-          "default": ["claude", "codex", "copilot", "vecto", "opencode"],
+          "default": [
+            "claude",
+            "codex",
+            "copilot",
+            "vecto",
+            "opencode"
+          ],
           "items": {
             "type": "string",
-            "enum": ["claude", "codex", "copilot", "vecto", "opencode"]
+            "enum": [
+              "claude",
+              "codex",
+              "copilot",
+              "vecto",
+              "opencode"
+            ]
           },
           "description": "Providers to intercept"
         },
@@ -82,33 +97,61 @@
           "items": {
             "type": "object",
             "properties": {
-              "name": { "type": "string" },
-              "regex": { "type": "string" },
-              "mockPrefix": { "type": "string" }
+              "name": {
+                "type": "string"
+              },
+              "regex": {
+                "type": "string"
+              },
+              "mockPrefix": {
+                "type": "string"
+              }
             },
-            "required": ["name", "regex", "mockPrefix"]
+            "required": [
+              "name",
+              "regex",
+              "mockPrefix"
+            ]
           },
           "description": "Custom secret patterns with mock prefix"
         },
         "envSanitizer.allowlistKeys": {
           "type": "array",
           "default": [],
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Keys that are never sanitized (exact match)"
         },
         "envSanitizer.allowlistDomains": {
           "type": "array",
           "default": [
-            "github.com", "gitlab.com", "bitbucket.org", "npmjs.org", "docker.io",
-            "cloudflare.com", "vercel.app", "netlify.app", "aws.amazon.com",
-            "cloud.google.com", "azure.microsoft.com", "firebaseio.com"
+            "github.com",
+            "gitlab.com",
+            "bitbucket.org",
+            "npmjs.org",
+            "docker.io",
+            "cloudflare.com",
+            "vercel.app",
+            "netlify.app",
+            "aws.amazon.com",
+            "cloud.google.com",
+            "azure.microsoft.com",
+            "firebaseio.com"
           ],
-          "items": { "type": "string" },
+          "items": {
+            "type": "string"
+          },
           "description": "Domains that are never sanitized in URL values"
         },
         "envSanitizer.logLevel": {
           "type": "string",
-          "enum": ["debug", "info", "warn", "error"],
+          "enum": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ],
           "default": "info",
           "description": "Log verbosity"
         },
@@ -182,13 +225,15 @@
     "@types/vscode": "^1.85.0",
     "@typescript-eslint/eslint-plugin": "^6.13.0",
     "@typescript-eslint/parser": "^6.13.0",
+    "@vitest/coverage-v8": "^1.0.0",
     "@vscode/vsce": "^2.15.0",
     "esbuild": "^0.19.0",
     "eslint": "^8.55.0",
     "fast-check": "^3.15.0",
     "typescript": "^5.3.0",
-    "vitest": "^1.0.0",
-    "@vitest/coverage-v8": "^1.0.0"
+    "vitest": "^1.0.0"
   },
-  "dependencies": {}
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
 }
