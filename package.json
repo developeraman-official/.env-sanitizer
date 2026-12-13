@@ -1,5 +1,5 @@
 {
-  "name": "@vecto-coder/env-sanitizer",
+  "name": "env-sanitizer",
   "version": "0.1.0",
   "description": "Format-preserving .env sanitizer for LLM provider context — prevents credential exposure to AI coding agents",
   "main": "dist/extension.js",

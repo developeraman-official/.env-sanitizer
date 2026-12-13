@@ -30,14 +30,18 @@
     "allowSyntheticDefaultImports": true,
     "skipLibCheck": true,
     "types": ["node"],
-    "baseUrl": ".",
+
     "paths": {
-      "@core/*": ["core/*"],
-      "@extension/*": ["extension/*"],
-      "@providers/*": ["providers/*"],
-      "@utils/*": ["utils/*"]
+      "@core/*": ["./core/*"],
+      "@extension/*": ["./extension/*"],
+      "@providers/*": ["./providers/*"],
+      "@utils/*": ["./utils/*"]
     }
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "test", "**/*.test.ts", "**/*.spec.ts"]
 }
+
+
+
+
